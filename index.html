@@ -4,280 +4,440 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Something Special 😂</title>
+<title>Something Special</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- min-height:100vh;
- font-family:'Trebuchet MS',sans-serif;
- background:linear-gradient(135deg,#252438,#44334f,#292b43);
- color:white;
- text-align:center;
- overflow-x:hidden;
+* {
+  box-sizing: border-box;
 }
 
-#opening{
- min-height:100vh;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- padding:20px;
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg, #252438, #44334f, #292b43);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
 }
 
-#opening h1{
- font-family:Georgia,serif;
- font-size:32px;
- font-weight:normal;
- letter-spacing:2px;
+/* FIRST SERIOUS PAGE */
+
+#opening {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
 
-#opening p{color:#c8c2d2}
-
-button{
- border:0;
- padding:16px 32px;
- border-radius:40px;
- background:#f2d5b8;
- color:#332b3c;
- font-size:15px;
- font-weight:bold;
- letter-spacing:2px;
- cursor:pointer;
- margin:20px 5px;
- box-shadow:0 7px 20px #0005;
+#opening h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: normal;
+  letter-spacing: 2px;
 }
 
-#gallery{
- display:none;
- min-height:100vh;
- padding:25px 12px 50px;
- background:linear-gradient(145deg,#ffcee1,#d9d0ff,#c9f1df);
- color:#393047;
+#opening p {
+  color: #c8c2d2;
+  font-size: 14px;
 }
 
-.title{
- font-size:clamp(38px,10vw,58px);
- font-weight:1000;
- text-shadow:3px 3px white;
- margin:10px 0;
+/* BUTTONS */
+
+button {
+  border: none;
+  padding: 15px 30px;
+  border-radius: 40px;
+  background: #f2d5b8;
+  color: #332b3c;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin: 15px auto;
+  box-shadow: 0 7px 20px #0004;
+  transition: transform .2s;
 }
 
-.subtitle{
- font-weight:bold;
- margin-bottom:25px;
+button:active {
+  transform: scale(.94);
 }
 
-.photo-card{
- display:none;
- max-width:650px;
- width:100%;
- margin:22px auto;
- padding:12px;
- background:#fffdf8;
- border:3px solid white;
- border-radius:24px;
- box-shadow:0 12px 0 #b8a2d2,0 20px 35px #55446a40;
- animation:pop .7s cubic-bezier(.2,1.5,.5,1);
+/* FUNNY GALLERY */
+
+#gallery {
+  display: none;
+  min-height: 100vh;
+  padding: 15px 10px 30px;
+  background:
+    radial-gradient(circle at 10% 10%, #fff9 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 30%, #fff9 0 4px, transparent 5px),
+    linear-gradient(145deg, #ffcee1, #d9d0ff, #c9f1df);
+  background-size: 45px 45px, 60px 60px, cover;
+  color: #393047;
 }
 
-.photo-card img{
- width:100%;
- height:auto;
- max-height:78vh;
- object-fit:contain;
- display:block;
- border-radius:15px;
+.title {
+  font-size: clamp(36px, 9vw, 55px);
+  font-weight: 1000;
+  text-shadow: 3px 3px white;
+  margin: 8px 0;
 }
 
-.caption{
- font-size:clamp(24px,7vw,36px);
- font-weight:1000;
- margin:15px 5px 5px;
+.subtitle {
+  font-size: 13px;
+  font-weight: bold;
+  margin: 5px 0 12px;
 }
 
-.small-caption{
- color:#78658c;
- font-weight:bold;
- font-size:14px;
+/* LARGE SQUARE PHOTO */
+
+.photo-card {
+  display: none;
+  width: fit-content;
+  max-width: 100%;
+  margin: 10px auto;
+  padding: 8px;
+  background: #fffdf8;
+  border: 3px solid white;
+  border-radius: 22px;
+  box-shadow: 0 10px 0 #b8a2d2,
+              0 18px 30px #55446a40;
+  animation: pop .65s cubic-bezier(.2,1.5,.5,1);
 }
 
-#nextBtn{
- background:linear-gradient(135deg,#ff76aa,#9b83f5);
- color:white;
- box-shadow:0 7px 0 #8065b0;
+.photo-card img {
+  display: block;
+  width: min(78vw, 420px, calc(100svh - 330px));
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 15px;
 }
 
-#final{
- display:none;
- max-width:500px;
- margin:25px auto;
- padding:25px 15px;
- background:#ffffffc9;
- border:3px dashed #a77bd0;
- border-radius:25px;
- font-size:26px;
- font-weight:1000;
- color:#453253;
- animation:pop .6s;
+.caption {
+  font-size: clamp(22px, 6vw, 32px);
+  font-weight: 1000;
+  margin: 12px 5px 5px;
 }
 
-.sticker{
- position:fixed;
- font-size:32px;
- animation:float 3s infinite ease-in-out;
- pointer-events:none;
+.small-caption {
+  color: #78658c;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 5px;
 }
 
-@keyframes float{
- 50%{transform:translateY(-18px) rotate(15deg)}
+/* NEXT BUTTON */
+
+#nextBtn {
+  display: none;
+  background: linear-gradient(135deg, #ff76aa, #9b83f5);
+  color: white;
+  box-shadow: 0 7px 0 #8065b0;
+  font-size: 14px;
+  padding: 15px 25px;
+  margin: 12px auto 20px;
+  position: relative;
+  z-index: 5;
 }
 
-@keyframes pop{
- 0%{transform:scale(.1) rotate(-15deg);opacity:0}
- 70%{transform:scale(1.08) rotate(4deg);opacity:1}
- 100%{transform:scale(1);opacity:1}
+/* FINAL SURPRISE */
+
+#final {
+  display: none;
+  max-width: 450px;
+  margin: 25px auto;
+  padding: 25px 15px;
+  background: #ffffffd9;
+  border: 3px dashed #a77bd0;
+  border-radius: 25px;
+  font-size: 26px;
+  font-weight: 1000;
+  color: #453253;
+  animation: pop .6s;
 }
 
-.confetti{
- position:fixed;
- top:-30px;
- font-size:25px;
- animation:fall 3s linear forwards;
- pointer-events:none;
- z-index:20;
+/* FLOATING STICKERS */
+
+.sticker {
+  position: fixed;
+  font-size: 30px;
+  pointer-events: none;
+  animation: float 3s infinite ease-in-out;
+  z-index: 2;
 }
 
-@keyframes fall{
- to{transform:translateY(110vh) rotate(700deg);opacity:0}
+@keyframes float {
+  50% {
+    transform: translateY(-18px) rotate(15deg);
+  }
 }
+
+/* PHOTO ANIMATION */
+
+@keyframes pop {
+  0% {
+    transform: scale(.1) rotate(-15deg);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.08) rotate(4deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* CONFETTI */
+
+.confetti {
+  position: fixed;
+  top: -30px;
+  font-size: 25px;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+  z-index: 20;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(700deg);
+    opacity: 0;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- SERIOUS FIRST PAGE -->
+<!-- SERIOUS OPENING PAGE -->
+
 <div id="opening">
- <h1>Something Special</h1>
- <p>A little surprise is waiting for you.</p>
- <button onclick="start()">CLICK HERE</button>
+
+  <h1>Something Special</h1>
+
+  <p>A little surprise is waiting for you.</p>
+
+  <button onclick="start()">
+    CLICK HERE
+  </button>
+
 </div>
+
 
 <!-- FUNNY GALLERY -->
+
 <div id="gallery">
 
- <div class="sticker" style="top:8%;left:4%">✨</div>
- <div class="sticker" style="top:25%;right:4%">😂</div>
- <div class="sticker" style="top:65%;left:3%">💗</div>
- <div class="sticker" style="top:85%;right:4%">💀</div>
+  <div class="sticker" style="top:8%;left:4%">✨</div>
+  <div class="sticker" style="top:25%;right:4%">😂</div>
+  <div class="sticker" style="top:65%;left:3%">💗</div>
+  <div class="sticker" style="top:85%;right:4%">💀</div>
 
- <div class="title">GHOP GHOP!!</div>
- <div class="subtitle">THE LEGENDARY PHOTO SHOW 🤣</div>
+  <div class="title">GHOP GHOP!!</div>
 
- <div class="photo-card" id="photo1">
-  <img src="img1.jpg" alt="First photo">
-  <div class="caption">BROOOOO 😭💀</div>
-  <div class="small-caption">THE SMILE THAT BROKE THE INTERNET</div>
- </div>
+  <div class="subtitle">
+    THE LEGENDARY PHOTO SHOW 🤣
+  </div>
 
- <div class="photo-card" id="photo2">
-  <img src="img2.jpg" alt="Second photo">
-  <div class="caption">SUPERHERO MODE ACTIVATED 💪🤣</div>
-  <div class="small-caption">MARVEL IS LOOKING FOR THIS GUY</div>
- </div>
 
- <button id="nextBtn" onclick="next()">
- CLICK FOR NEXT SURPRISE 😂
- </button>
+  <!-- FIRST IMAGE -->
 
- <div id="final">
-  🎉 CONGRATULATIONS 🎉
-  <p style="font-size:21px">
-   YOU HAVE BEEN OFFICIALLY PRANKED!!
-  </p>
-  <p style="font-size:16px">
-   Two photos. Infinite embarrassment. 🤣
-  </p>
-  <button onclick="location.reload()">REPLAY THE CHAOS ↻</button>
- </div>
+  <div class="photo-card" id="photo1">
+
+    <img src="img1.jpg" alt="First surprise">
+
+    <div class="caption">
+      BROOOOO 😭💀
+    </div>
+
+    <div class="small-caption">
+      THE SMILE THAT BROKE THE INTERNET
+    </div>
+
+  </div>
+
+
+  <!-- SECOND IMAGE -->
+
+  <div class="photo-card" id="photo2">
+
+    <img src="img2.jpg" alt="Second surprise">
+
+    <div class="caption">
+      SUPERHERO MODE ACTIVATED 💪🤣
+    </div>
+
+    <div class="small-caption">
+      MARVEL IS LOOKING FOR THIS GUY
+    </div>
+
+  </div>
+
+
+  <!-- NEXT BUTTON -->
+
+  <button id="nextBtn" onclick="next()">
+    CLICK FOR NEXT SURPRISE 😂
+  </button>
+
+
+  <!-- FINAL MESSAGE -->
+
+  <div id="final">
+
+    🎉 CONGRATULATIONS 🎉
+
+    <p style="font-size:21px">
+      YOU HAVE BEEN OFFICIALLY PRANKED!!
+    </p>
+
+    <p style="font-size:15px">
+      Two photos. Infinite embarrassment. 🤣
+    </p>
+
+    <button onclick="location.reload()">
+      REPLAY THE CHAOS ↻
+    </button>
+
+  </div>
 
 </div>
 
-<!-- REAL GHOP SOUND -->
+
+<!-- GHOP SOUND -->
+
 <audio id="ghopSound" src="ghop.mp3" preload="auto"></audio>
 
+
 <script>
-let step=0;
 
-function playGhop(){
- const sound=document.getElementById("ghopSound");
- sound.pause();
- sound.currentTime=0;
- sound.play().catch(()=>{});
-}
+let step = 0;
 
-function confetti(){
- const emojis=['😂','💗','✨','🤣','⭐','😭','💀','🎉'];
 
- for(let i=0;i<25;i++){
-  const el=document.createElement('div');
-  el.className='confetti';
-  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-  el.style.left=Math.random()*100+'vw';
-  el.style.animationDelay=Math.random()*.7+'s';
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(),4000);
- }
-}
+// PLAY GHOP SOUND
 
-function start(){
- document.getElementById('opening').style.display='none';
- document.getElementById('gallery').style.display='block';
+function playGhop() {
 
- step=1;
+  const sound = document.getElementById("ghopSound");
 
- document.getElementById('photo1').style.display='block';
+  sound.pause();
+  sound.currentTime = 0;
 
- playGhop();
- confetti();
-
- window.scrollTo(0,0);
-}
-
-function next(){
-
- if(step===1){
-  document.getElementById('photo2').style.display='block';
-
-  playGhop();
-  confetti();
-
-  step=2;
-
-  window.scrollTo({
-   top:document.body.scrollHeight,
-   behavior:'smooth'
+  sound.play().catch(error => {
+    console.log("Audio playback issue:", error);
   });
 
- }else{
+}
+
+
+// CONFETTI EFFECT
+
+function confetti() {
+
+  const emojis = [
+    '😂','💗','✨','🤣',
+    '⭐','😭','💀','🎉'
+  ];
+
+  for (let i = 0; i < 25; i++) {
+
+    const el = document.createElement('div');
+
+    el.className = 'confetti';
+
+    el.textContent =
+      emojis[Math.floor(Math.random() * emojis.length)];
+
+    el.style.left = Math.random() * 100 + 'vw';
+
+    el.style.animationDelay = Math.random() * .7 + 's';
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 4000);
+
+  }
+
+}
+
+
+// FIRST CLICK
+
+function start() {
+
+  document.getElementById('opening').style.display = 'none';
+
+  document.getElementById('gallery').style.display = 'block';
+
+  step = 1;
+
+  document.getElementById('photo1').style.display = 'block';
+
+  document.getElementById('nextBtn').style.display = 'block';
+
+  document.getElementById('nextBtn').textContent =
+    'CLICK FOR NEXT SURPRISE 😂';
 
   playGhop();
+
   confetti();
 
-  document.getElementById('photo1').style.display='none';
-  document.getElementById('photo2').style.display='none';
-  document.getElementById('nextBtn').style.display='none';
-  document.getElementById('final').style.display='block';
+  window.scrollTo(0, 0);
 
-  window.scrollTo({
-   top:document.body.scrollHeight,
-   behavior:'smooth'
-  });
- }
 }
+
+
+// NEXT IMAGE
+
+function next() {
+
+  if (step === 1) {
+
+    document.getElementById('photo1').style.display = 'none';
+
+    document.getElementById('photo2').style.display = 'block';
+
+    document.getElementById('nextBtn').textContent =
+      'ONE LAST SURPRISE 💀';
+
+    step = 2;
+
+    playGhop();
+
+    confetti();
+
+    window.scrollTo(0, 0);
+
+  }
+
+  else if (step === 2) {
+
+    document.getElementById('photo2').style.display = 'none';
+
+    document.getElementById('nextBtn').style.display = 'none';
+
+    document.getElementById('final').style.display = 'block';
+
+    step = 3;
+
+    playGhop();
+
+    confetti();
+
+    window.scrollTo(0, 0);
+
+  }
+
+}
+
 </script>
 
 </body>
